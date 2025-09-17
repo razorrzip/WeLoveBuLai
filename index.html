@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih Guru Fisika - SMAN 34 Jakarta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-elements">
+        <i class="fas fa-atom floating-element" style="font-size: 3rem;"></i>
+        <i class="fas fa-graduation-cap floating-element" style="font-size: 2.5rem;"></i>
+        <i class="fas fa-book floating-element" style="font-size: 2rem;"></i>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Terima Kasih</h1>
+            <p>Untuk dedikasi dan pengabdian yang luar biasa</p>
+        </div>
+
+        <div class="main-card">
+            <div class="teacher-info">
+                <div class="teacher-avatar">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h2 class="teacher-title">Guru Fisika Terbaik</h2>
+                <div class="teacher-details">
+                    <p><strong>SMAN 34 Jakarta</strong></p>
+                    <p>Alumni Universitas Indonesia</p>
+                    <p>Fakultas Arsitektur</p>
+                </div>
+            </div>
+
+            <div class="gratitude-section">
+                <h2 class="gratitude-title">Ungkapan Terima Kasih</h2>
+                <div class="gratitude-message">
+                    Dengan penuh rasa hormat dan terima kasih yang mendalam, saya, Nicholas Jeremy Marpaung, ingin menyampaikan apresiasi tulus kepada 
+                    <span class="highlight">Bu Lailani, M.Pd</span> yang telah mengambil waktu berharga untuk menilai tugas fisika kami. 
+                    Sebagai seorang <span class="highlight">alumni Universitas Indonesia Fakultas Arsitektur</span>, dedikasi Anda dalam mengajar fisika 
+                    di <span class="highlight">SMAN 34 Jakarta</span> sungguh menginspirasi dan memberikan dampak positif yang luar biasa bagi 
+                    perkembangan akademik siswa-siswi.
+                </div>
+            </div>
+
+            <div class="appreciation-cards">
+                <div class="appreciation-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Waktu & Dedikasi</h3>
+                    <p>Terima kasih telah meluangkan waktu berharga untuk menilai setiap tugas dengan teliti dan memberikan feedback yang konstruktif.</p>
+                </div>
+                
+                <div class="appreciation-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Ilmu & Inspirasi</h3>
+                    <p>Pengalaman sebagai alumni UI Arsitektur memberikan perspektif unik dalam mengajar fisika, membuat pembelajaran menjadi lebih menarik.</p>
+                </div>
+                
+                <div class="appreciation-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Kepedulian & Perhatian</h3>
+                    <p>Setiap koreksi dan saran yang diberikan menunjukkan kepedulian mendalam terhadap kemajuan dan pemahaman siswa.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-message">
+                Semoga kebaikan dan dedikasi Bapak/Ibu selalu mendapat balasan yang setimpal
+            </div>
+            <div style="font-size: 2rem;">
+                <i class="fas fa-heart heart"></i>
+            </div>
+            <div style="color: rgba(255,255,255,0.8); margin-top: 15px; font-size: 0.9rem;">
+                Dengan penuh rasa hormat dan terima kasih<br>
+                Siswa-siswi SMAN 34 Jakarta
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.appreciation-card');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Add click effect to teacher avatar
+            const avatar = document.querySelector('.teacher-avatar');
+            avatar.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+
+            // Add floating animation to appreciation cards
+            cards.forEach((card, index) => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) rotateY(5deg)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotateY(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
